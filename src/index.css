@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1a1155;
+  --color-ink-soft: #4b4478;
+
+  --color-brand: #5a43b8;
+  --color-brand-light: #6b51c6;
+  --color-brand-dark: #4a37a3;
+  --color-dot: #7b65d3;
+
+  --color-lavender-50: #f8f5fe;
+  --color-lavender-100: #f1edfd;
+  --color-lavender-200: #e8e4fc;
+  --color-lavender-300: #dbd4fc;
+  --color-lavender-400: #c2b9fc;
+  --color-lavender-500: #b3a0ed;
+  --color-row: #e7e4f4;
+  --color-line: #dfdaf6;
+  --color-field: #8f86b8;
+
+  --color-blush-50: #fff0f7;
+  --color-blush-200: #ffdcec;
+  --color-blush-400: #fab1c9;
+  --color-blush-700: #b3134f;
+
+  --color-peach-50: #fff6ee;
+  --color-peach-200: #ffe4cd;
+  --color-peach-400: #ffc296;
+  --color-peach-700: #8f3404;
+
+  --color-correct: #17733e;
+  --color-correct-soft: #e5f6ea;
+  --color-wrong: #c02340;
+  --color-wrong-soft: #fdebee;
+
+  --shadow-card: 0 2px 10px rgb(90 67 184 / 0.1);
+  --shadow-bar: 0 6px 12px -4px rgb(90 67 184 / 0.22);
+  --shadow-lift: 0 8px 22px rgb(90 67 184 / 0.2);
+  --shadow-button: 0 4px 12px rgb(74 55 163 / 0.35);
+
+  --animate-pop: pop 0.25s ease-out;
+  --animate-fade: fade 0.35s ease-out;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@utility flip-scene {
+  perspective: 900px;
+}
+@utility flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+@utility flip-face {
+  backface-visibility: hidden;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    color: var(--color-ink);
+    background: var(--color-lavender-50);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
