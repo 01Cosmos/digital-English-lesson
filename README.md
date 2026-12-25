@@ -2,6 +2,8 @@
 
 A 7-page lesson for A2 Advanced students of Boston English Center, made with React, TypeScript, Vite and Tailwind CSS. There is no backend: progress is saved in the student's browser.
 
+**Live website:** https://digital-english-lesson.vercel.app/
+
 ## Run the project
 
 You need Node.js 22.22 or newer.
